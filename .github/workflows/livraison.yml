@@ -1,0 +1,47 @@
+name: Livraison
+
+# Vérifie le dépôt avec le workflow partagé de quality, puis étiquette la version de package.json.
+on:
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+
+permissions:
+    contents: read
+
+jobs:
+    verifier:
+        permissions:
+            actions: read
+            contents: read
+        uses: dimitridumont/quality/.github/workflows/verification.yml@a64a88b362298442d156b66f1eeb06dd314e3a0c # v2.5.2
+        with:
+            build: false
+            typecheck: false
+
+    etiqueter:
+        needs: verifier
+        if: github.event_name == 'push'
+        runs-on: ubuntu-26.04
+        timeout-minutes: 5
+
+        permissions:
+            contents: write
+
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            # L'étiquette est créée par l'API, le checkout ne garde aucun identifiant.
+            - name: Étiqueter la version de package.json
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  version="v$(jq -r .version package.json)"
+                  if git ls-remote --exit-code --tags origin "refs/tags/$version" > /dev/null; then
+                      echo "$version existe déjà"
+                  else
+                      gh api "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$version" -f "sha=$GITHUB_SHA"
+                  fi
