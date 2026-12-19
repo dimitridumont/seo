@@ -1,5 +1,8 @@
 {
 	"extends": "@hexa-web/quality/tsconfig",
+	"compilerOptions": {
+		"types": ["node"]
+	},
 	"include": ["src/**/*.ts", "src/**/*.tsx"],
 	"exclude": ["node_modules"]
 }

@@ -8,9 +8,28 @@
 		"./json-ld": "./src/json-ld/index.ts",
 		"./analytics": "./src/analytics/index.ts"
 	},
-	"files": ["src"],
+	"files": [
+		"src",
+		"!src/**/*.test.ts"
+	],
+	"scripts": {
+		"lint": "eslint . --max-warnings 0",
+		"test": "tsc --noEmit && vitest run"
+	},
+	"devDependencies": {
+		"@hexa-web/quality": "github:dimitridumont/quality#semver:^2.2.0",
+		"@types/node": "^24",
+		"@types/react": "^19",
+		"eslint": "^10.17.0",
+		"next": "16.5.3",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
+		"typescript": "^6.0.3",
+		"vitest": "^5.1.2"
+	},
 	"peerDependencies": {
-		"react": "^19",
-		"next": "^16"
-	}
+		"next": "^16",
+		"react": "^19"
+	},
+	"prettier": "@hexa-web/quality/prettier"
 }

@@ -8,6 +8,7 @@ export const sendGAEvent = (
 
 	if (typeof window.gtag !== "function") {
 		window.gtag = function gtag() {
+			// eslint-disable-next-line prefer-rest-params -- gtag.js ne lit dans dataLayer que des objets Arguments
 			window.dataLayer?.push(arguments)
 		}
 	}
