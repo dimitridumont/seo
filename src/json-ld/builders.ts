@@ -113,7 +113,8 @@ export const buildLocalBusinessSchema = (options: LocalBusinessOptions) => {
 	if (options.alternateName) base.alternateName = options.alternateName
 	if (options.priceRange) base.priceRange = options.priceRange
 	if (options.paymentAccepted) base.paymentAccepted = options.paymentAccepted
-	if (options.currenciesAccepted) base.currenciesAccepted = options.currenciesAccepted
+	if (options.currenciesAccepted)
+		base.currenciesAccepted = options.currenciesAccepted
 	if (options.logo) base.logo = options.logo
 	if (options.images) base.image = options.images
 	if (options.sameAs) base.sameAs = options.sameAs
@@ -353,7 +354,8 @@ export const buildServiceSchema = (options: {
 		}))
 	}
 
-	if (options.hasOfferCatalog) schema.hasOfferCatalog = options.hasOfferCatalog
+	if (options.hasOfferCatalog)
+		schema.hasOfferCatalog = options.hasOfferCatalog
 	if (options.workExample) schema.workExample = options.workExample
 
 	return schema
