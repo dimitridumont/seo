@@ -31,6 +31,7 @@ const schemas = [
 ```
 
 Available builders:
+
 - `buildLocalBusinessSchema` — LocalBusiness with address, services, reviews, ratings, `amenityFeatures`, `hasOfferCatalog`
 - `buildOrganizationSchema` — Organization with logo, social links, `founders`
 - `buildWebsiteSchema` — WebSite
@@ -57,7 +58,20 @@ Load the tag once, in the root layout:
 ```tsx
 import { GoogleAnalytics } from "@hexa-web/seo/analytics"
 
-<GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
+export default function RootLayout({
+	children,
+}: {
+	children: React.ReactNode
+}) {
+	return (
+		<html lang="fr">
+			<body>
+				{children}
+				<GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
+			</body>
+		</html>
+	)
+}
 ```
 
 It renders nothing outside `NODE_ENV === "production"`, so a `npm run dev`
