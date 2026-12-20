@@ -15,7 +15,7 @@ jobs:
         permissions:
             actions: read
             contents: read
-        uses: dimitridumont/quality/.github/workflows/verification.yml@a64a88b362298442d156b66f1eeb06dd314e3a0c # v2.5.2
+        uses: dimitridumont/quality/.github/workflows/verification.yml@63924993abae991e0eb9436b943284dd9a03aed0 # v2.6.0
         with:
             build: false
             typecheck: false
